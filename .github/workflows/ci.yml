@@ -1,10 +1,10 @@
 name: ci
 
-on: [ push, pull_request ]
+on: push
 
 jobs:
  lint:
-  runs-on: ubuntu-latest
+  runs-on: ubuntu-24.04
   steps:
   - name: Checkout
     uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
  test:
   strategy:
    matrix:
-    os: [ macos-latest, ubuntu-latest, windows-latest ]
+    os: [ macos-latest, ubuntu-24.04, windows-latest ]
   runs-on: ${{ matrix.os }}
   steps:
   - name: Checkout
@@ -38,7 +38,7 @@ jobs:
   - run: pytest
  report:
   needs: test
-  runs-on: ubuntu-latest
+  runs-on: ubuntu-24.04
   steps:
   - name: Checkout
     uses: actions/checkout@v4
